@@ -1,4 +1,4 @@
-# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)
+﻿# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)
 
 > **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  
 > 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。
@@ -9,7 +9,7 @@
 
 - **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。
 - **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。
-- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/OWNER_PLACEHOLDER/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/OWNER_PLACEHOLDER/nikon-flow-linux-arm64)，实现 RAW + `.NP3` 显影与自动返图。
+- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + `.NP3` 显影与自动返图。
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）。
 
