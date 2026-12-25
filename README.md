@@ -13,25 +13,26 @@
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）。
 
-## 最新版本：`v5.3.83`（`versionCode = 680`）
+## 最新版本：`v5.3.84`（`versionCode = 681`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.83-release.apk`（31.61 MB）。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.84-release.apk`（31.60 MB）。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **配套功能包**：使用 WL 构建器请同步更新至 [`wl-builder-v1.2.5`](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.5)。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `f4d738afa1a757b11a757ce20f3f17ecadc385fbbeb498d60dc72964a98f4037  NikonFlow-v5.3.83-release.apk`
+  - `330ecea5e389d94906c8db9c5201edc8360ba448f87b696c12e9cbdf584437e2  NikonFlow-v5.3.84-release.apk`
 
-## `v5.3.83` 主要更新
+## `v5.3.84` 主要更新
 
-- **WL 构建器桥接诊断与可靠性增强**（需配套 `wl_builder v1.2.5` 功能包）：
-  - 移除 `ctypes.CDLL(libwlpybridge.so)`，改为直传函数指针地址 + `ctypes.CFUNCTYPE`，避免部分机型加载冲突。
-  - 增加取消标记文件 `wl-cancel.flag`，支持在 LUT 编译 / 构建期间安全中断。
-  - 全程捕获 Python `stderr` 至 `last-stderr.log`，失败时在日志区与弹窗直接回显真实报错摘要。
-- **输出弹窗默认值优化**：`WL.PATCH` 构建、外部补丁注入及 LUT / NP3 / 快门音导出弹窗统一改为「推送到相机」在上方（Z30 就绪时默认勾选）、「保存到本地」在下方（默认不勾选）。
-- 延续 `v5.3.82` 静默检查更新与 R8 混淆规则修复（`JniLogAdapter.onLog` 保留）。
+- **修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题**（配套 `wl-builder-v1.2.5` 功能包）：
+  - 在 `Py_InitializeEx(0)` 完成后立即调用 `PyEval_SaveThread` 释放主 GIL，彻底解决切换页面后在 `PyGILState_Ensure()` 处永久死锁的问题。
+  - 修复 `libpython3.12.so` 缺少 `DT_SONAME`，避免加载时报 `libpython3.12.so not found`。
+- **清理旧版 `.nflut` 导入入口**：
+  - 移除设置页「导入同源 LUT 更新」按钮与滤镜页 `.nflut` 分支（内置 `11` 款同源 LUT 保留只读查询与 `Z30WhiteboxEngine` `65³` 回退）；完整保留自定义 `.cube` / `.vlt` / `.ncp` / `.np2` / `.np3` / `.json` 导入。
+- 延续 `v5.3.83` 直传函数指针、`wl-cancel.flag` 取消标记、`last-stderr.log` 诊断捕获与导出弹窗默认「推送到相机」。
 
-## 历史版本验证
+## 历史版本
 
+- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。
 - `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。
 
 ## 使用与免责声明
