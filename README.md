@@ -17,13 +17,13 @@
 
 - **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.83-release.apk`（31.61 MB）。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
-- **配套功能包**：使用 WL 构建器请同步更新至 [`wl-builder-v1.2.4`](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.4)。
+- **配套功能包**：使用 WL 构建器请同步更新至 [`wl-builder-v1.2.5`](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.5)。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
   - `f4d738afa1a757b11a757ce20f3f17ecadc385fbbeb498d60dc72964a98f4037  NikonFlow-v5.3.83-release.apk`
 
 ## `v5.3.83` 主要更新
 
-- **WL 构建器桥接诊断与可靠性增强**（需配套 `wl_builder v1.2.4` 功能包）：
+- **WL 构建器桥接诊断与可靠性增强**（需配套 `wl_builder v1.2.5` 功能包）：
   - 移除 `ctypes.CDLL(libwlpybridge.so)`，改为直传函数指针地址 + `ctypes.CFUNCTYPE`，避免部分机型加载冲突。
   - 增加取消标记文件 `wl-cancel.flag`，支持在 LUT 编译 / 构建期间安全中断。
   - 全程捕获 Python `stderr` 至 `last-stderr.log`，失败时在日志区与弹窗直接回显真实报错摘要。
