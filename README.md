@@ -13,28 +13,31 @@
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）。
 
-## 最新版本：`v5.3.87`（`versionCode = 684`）
+## 最新版本：`v5.3.88`（`versionCode = 685`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.87-release.apk`（32.08 MB），或从 `v5.3.87` 起在 App「设置 → 检查更新」直接下载并校验安装。
-- **配套功能包**：建议在设置顶部卡片直接拉取或导入 `wl-builder-v1.2.10`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.10)）。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.88-release.apk`（32.09 MB），或在 App「设置 → 检查更新」直接下载并校验安装。
+- **配套功能包**：建议配合 `wl-builder-v1.2.10`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.10)）与 `watermark-v1.2.0`。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3  NikonFlow-v5.3.87-release.apk`
+  - `3bc08a9521f6edb80104acc0e024a20a38e86ee58cfaa1879f0cf4d091b8b34e  NikonFlow-v5.3.88-release.apk`
 
-## `v5.3.87` 主要更新
+## `v5.3.88` 主要更新（`T-132`）
 
-- **`WL.PATCH` 原生稳定性与构建器体验升级（`T-131`）**：
-  - 配合 `wl_builder v1.2.10`（回退 `shared_ks` 单例复用 + 8 MB 栈独立 `pthread` `libwlpybridge.so` + 非易失 `WL_ASM_CACHE`），消除原生崩溃面并新增逐汇编写入面包屑。
-  - 顶部「相机扩展资源」卡片置顶新增 **「从仓库拉取构建器（最新版）」**；未连机编完后可点击 **「前往连接相机 ›」** 无损返回并自动勾选推送；构建/导出完毕自动清理临时缓存；二级弹窗增加异常兜底。
-- **应用内更新下载与校验安装**：
-  - 「检查更新」支持应用内进度条下载、`size` + `SHA-256` + 包名 + 防降级 + **同官方签名证书**校验后拉起系统安装器（新增 `REQUEST_INSTALL_PACKAGES` 权限）；「历史版本与更新说明」保留打开项目发布页。
-- **P1 安全加固与实锤 Bug 修复（`T-130 Batch 2`）**：
-  - 启用 `usesCleartextTraffic="false"` + `network_security_config.xml`；收敛导出组件/WebView/DeepLink；加固自动配对、远控权限（前置到 `PTP1`）、FTP 受信校验、更新/商店域名白名单与手动重定向。
-  - 修复快门音 `.wav.wav` Bug 与 `FeaturePackSharing` 漏 `"wl_builder"`；修复多处线程/轮询/弹窗泄漏及 `FilterActivity` 有界 `LruCache`。
-- **构建与审计**：官方签名 `v2/v3` 校验通过，单元测试 `1724 passed / 0 failed / 0 errors / 2 skipped`，`forbiddenInApk: []`。
+- **安全与隐私加固**：
+  - 新增公网 HTTPS SSRF 校验与逐跳安全重定向工具（`PublicUrlGuard`），统一接入自定义在线滤镜目录与在线水印模板导入；
+  - `ReleaseIntegrity` 强化单签名完整性校验，拒绝多签名与异常证书；
+  - `LocationAddressResolver` 地理位置缓存增加 7 天 TTL、64 条上限与清空接口；
+  - 消除 5 处直调 `android.util.Log`，统一纳入 `AppLogger` 脱敏链路。
+- **临时缓存、泄漏与性能治理**：
+  - 修复 `FilterActivity` 退出未导出时的临时照片副本泄漏；
+  - `WonderLanternBuilderRuntime` 制品缓存支持 `SHA-256` 去重复用与 `index.json` 原子写盘；
+  - 修复 `WatermarkEngine` 持有非 Application `Resources` 与 `ImmediateNotice` 销毁兜底及 API 30+ `WindowInsets` 适配；
+  - `ReleaseLogPrivacy` 预编译热路径正则，`AppLogger` 单线程复用 `BufferedWriter` 降低高频日志开销。
+- **构建与审计**：官方单签名 `v2/v3` 校验通过，权限零增删，单元测试 `314 suites / 1,737 passed / 0 failed / 0 errors / 2 skipped`，`11/11` R8 JNI 防删通过，`forbiddenInApk: []`。
 
 ## 历史版本
 
+- `v5.3.87`（`versionCode = 684`）：`T-131` + `T-130 Batch 2`，应用内 APK 下载安装、顶部构建器仓库拉取、未连机无损跳转连机、自动清理临时缓存及 P1 安全收口。
 - `v5.3.86`（`versionCode = 683`）：`T-130 Batch 1` R8 JNI 防删与 P0 安全稳定性加固、`WL.PATCH` 两段式流程升级。
 - `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与 UI 优化（`T-129`），新增功能包在线拉取客户端（`FeaturePackStoreClient`）与就绪状态语义绿高亮。
 - `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。
