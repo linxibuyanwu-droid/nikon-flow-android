@@ -13,27 +13,29 @@
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）。
 
-## 最新版本：`v5.3.86`（`versionCode = 683`）
+## 最新版本：`v5.3.87`（`versionCode = 684`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.86-release.apk`（32.07 MB）。
-- **配套功能包**：建议在设置中在线拉取或导入 `wl-builder-v1.2.9`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.9)）。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.87-release.apk`（32.08 MB），或从 `v5.3.87` 起在 App「设置 → 检查更新」直接下载并校验安装。
+- **配套功能包**：建议在设置顶部卡片直接拉取或导入 `wl-builder-v1.2.10`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.10)）。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `f3d42a20b6738f4d354c1f85f87047ae26ab714c1d0c1560b845f093d5e64a0c  NikonFlow-v5.3.86-release.apk`
+  - `cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3  NikonFlow-v5.3.87-release.apk`
 
-## `v5.3.86` 主要更新
+## `v5.3.87` 主要更新
 
-- **Release R8 JNI 防删与 P0 安全稳定性加固**（`T-130 Batch 1`）：
-  - 补齐 ONNX Runtime / MediaPipe / 自研 JNI R8 保留规则（`11/11` 防删门禁通过），恢复 Release 正式包人像与 AI 推理能力。
-  - 加固 `FilterStore` 路径穿越拦截、`AppBackupManager` 敏感配置白名单导出与 `WonderLanternUpstreamClient` HTTPS 优先及 ZipSlip/体积上限校验。
-  - 修复未装包提前退出 NPE、24–45MP 大图主线程解码 OOM、Android 14/15 前台服务启动/停止契约与锁残留；取消开启 VPN 强杀进程；新增未捕获崩溃同步脱敏落盘。
-- **WL 构建器 `WL.PATCH` 稳定性与两段式流程升级**（配套 `wl_builder v1.2.9`）：
-  - 修复二次构建崩溃与 `libkeystone.so` 无害 stderr 误报红警，新增进程级 Python JNI 互斥锁与构建单飞锁。
-  - 统一「步骤 1/2 构建基础 `WL.PATCH` → 步骤 2/2 刷入本地 `nikonflow-lvp-bridge` 补丁 → 二级弹窗推送相机或保存本地」两段式流程，实时汇报汇编进度并支持汇编缓存提速。
-- **构建与审计**：官方签名 `v2/v3` 校验通过，单元测试 `1715 passed / 0 failed / 0 errors / 2 skipped`，`forbiddenInApk: []`。
+- **`WL.PATCH` 原生稳定性与构建器体验升级（`T-131`）**：
+  - 配合 `wl_builder v1.2.10`（回退 `shared_ks` 单例复用 + 8 MB 栈独立 `pthread` `libwlpybridge.so` + 非易失 `WL_ASM_CACHE`），消除原生崩溃面并新增逐汇编写入面包屑。
+  - 顶部「相机扩展资源」卡片置顶新增 **「从仓库拉取构建器（最新版）」**；未连机编完后可点击 **「前往连接相机 ›」** 无损返回并自动勾选推送；构建/导出完毕自动清理临时缓存；二级弹窗增加异常兜底。
+- **应用内更新下载与校验安装**：
+  - 「检查更新」支持应用内进度条下载、`size` + `SHA-256` + 包名 + 防降级 + **同官方签名证书**校验后拉起系统安装器（新增 `REQUEST_INSTALL_PACKAGES` 权限）；「历史版本与更新说明」保留打开项目发布页。
+- **P1 安全加固与实锤 Bug 修复（`T-130 Batch 2`）**：
+  - 启用 `usesCleartextTraffic="false"` + `network_security_config.xml`；收敛导出组件/WebView/DeepLink；加固自动配对、远控权限（前置到 `PTP1`）、FTP 受信校验、更新/商店域名白名单与手动重定向。
+  - 修复快门音 `.wav.wav` Bug 与 `FeaturePackSharing` 漏 `"wl_builder"`；修复多处线程/轮询/弹窗泄漏及 `FilterActivity` 有界 `LruCache`。
+- **构建与审计**：官方签名 `v2/v3` 校验通过，单元测试 `1724 passed / 0 failed / 0 errors / 2 skipped`，`forbiddenInApk: []`。
 
 ## 历史版本
 
+- `v5.3.86`（`versionCode = 683`）：`T-130 Batch 1` R8 JNI 防删与 P0 安全稳定性加固、`WL.PATCH` 两段式流程升级。
 - `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与 UI 优化（`T-129`），新增功能包在线拉取客户端（`FeaturePackStoreClient`）与就绪状态语义绿高亮。
 - `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。
 - `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。
