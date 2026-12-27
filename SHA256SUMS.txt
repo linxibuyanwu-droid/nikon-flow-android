@@ -1,1 +1,1 @@
-8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747  NikonFlow-v5.3.90-release.apk
+b033bfb497ea68c412f455bdc4c69edb30262105ba5529f181c8ae79390589ea  NikonFlow-v5.3.93-release.apk
