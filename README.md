@@ -13,25 +13,26 @@
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。
 
-## 最新版本：`v5.3.94`（`versionCode = 691`）
+## 最新版本：`v5.3.95`（`versionCode = 692`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.94-release.apk`（`32.15 MB` / `33,707,500 B`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。
-- **配套功能包**：建议在 App「设置 → 功能包管理」在线拉取已公开发布的功能包 `watermark-v1.4.0` 与 `wl-builder-v1.2.10`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.95-release.apk`（`32.15 MB` / `33,707,648 B`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。
+- **配套功能包**：建议在 App「设置 → 功能包管理」或「从仓库拉取构建器（最新版）」在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `d358ead44b3a93277ca1dcee8e54c0de078be99a739d5c9bde113463df6becac  NikonFlow-v5.3.94-release.apk`
-- **测试说明**：已完成离线构建、相关专项单元测试（`T100` `13/13`、`T105` `7/7`、`T139` `3/3`，`0 failed / 0 errors`）、`lintVitalRelease`、R8 混淆与官方正式签名校验；**本版本尚未连接 Android 真机实测**。
-- **配套补丁说明**：删除相机 `LVP_nnnn.JPG` 需同步将 Z30 `WL.PATCH` 升级至支持 `0x9FA9`（`flags = 7` / `NFLOWLVPDEL1`）的新版本（详见 [nikon-flow-z30-lvp-bridge `v2026.12.28`](https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.28)）；连接旧版只读 `WL.PATCH` 时自动保持只读提示，不会误删。
+  - `9e9ef6fbfac75173c8fe666f8c1430f471e721685483bdd5d847421c73c4c356  NikonFlow-v5.3.95-release.apk`
+- **测试说明**：已完成离线构建、专项单元测试（`T100` `13/13`、`T105` `7/7`、`T123` `3/3`、`T125` `4/4`、`T139` `4/4`，`0 failed / 0 errors`）、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner verify` 校验；**本版本尚未连接 Android 真机实测**。
+- **配套补丁说明**：删除相机 `LVP_nnnn.JPG` 需同步将 Z30 `WL.PATCH` 升级至支持 `0x9FA9`（`flags = 7` / `NFLOWLVPDEL1`）的新版本（手机端拉取 `wl-builder-v1.2.11` 重新构建或导入外部补丁自动升级，电脑端见 [nikon-flow-z30-lvp-bridge `v2026.12.28`](https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.28)）。
 
-## `v5.3.94` 主要更新
+## `v5.3.95` 主要更新
 
-- **支持从 App 内删除相机端实况 `LVP_nnnn.JPG`（需配套新版 `WL.PATCH` `0x9FA9`）**：
-  - 自动探测 `0x9FA0` `flags & 4`，新版补丁走 `0x9FA9 DeleteLvp` 白名单删除并同步清理 `lvpEntries`、单发缓存、慢速冷却、tombstone 与缩略图/预览缓存；遇 `0x2009`（卡上已不存在）自动清理幽灵条目。
-  - 完整覆盖手动删除（预览页 / 批量选删）、自动备份后删除（单文件 `0x9FA2` 复核大小后执行 `0x9FA9`）与手动备份后弹窗删除。
-  - 5 个删除确认入口（相机预览 / 相机批量 / 本地预览 / 本地批量 / 备份后删除弹窗）均新增**「同时删除配对实况」（默认不勾选，防误删）**选项。
-  - 旧版只读 `WL.PATCH` 自动保留「实况 LVP 文件为只读通道，请用机身或读卡器删除」安全提示。
+- **补齐外部 `WL.PATCH` 自动升级检测 `NFLOWLVPDEL1`**：
+  - `WonderLanternAssetProtocol.PatchInfo` 新增 `lvpDelete` 字段，`validateWlPatch()` 增加 `NFLOWLVPDEL1` 检测并将跨 64 KB 读块重叠窗口扩至 `16` 字节。
+  - 「导入外部 `WL.PATCH`」入口改为检测 `!info.lvp() || !info.assets() || !info.lvpDelete()`：即使导入的是**旧版已注入过 `NFLOWLVP1 + NFLOWASSET1` 的 `WL.PATCH`**，也会自动升级补齐 `0x9FA9 DeleteLvp`。
+  - 相机补丁导入确认框新增 `NFLOWLVPDEL1` 状态与缺失提示；两处构建器文案同步更新为 `0x9FA0..0x9FA9`。
 
 ## 历史版本
+
+- `v5.3.94`（`versionCode = 691`）：新增通过 Z30 `WL.PATCH` `0x9FA9 DeleteLvp` 删除相机实况 `LVP_nnnn.JPG`（手动/自动/备份后弹窗及 5 个入口可选连带删除配对实况）。
 
 - `v5.3.93`（`versionCode = 690`）：辅助构图快捷栏降噪与稳定性收口、功能包管理优化、暗/浅色主题与挖孔屏边距修复、本地即刻 LUT 链路一致性修复。
 
