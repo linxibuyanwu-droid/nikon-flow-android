@@ -11,33 +11,29 @@
 - **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。
 - **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + 原 `.NP3` 官方 SDK 显影与自动返图。
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
-- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。
+- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。
 
-## 最新版本：`v5.3.93`（`versionCode = 690`）
+## 最新版本：`v5.3.94`（`versionCode = 691`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.93-release.apk`（`32.14 MB` / `33,705,657 B`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.94-release.apk`（`32.15 MB` / `33,707,500 B`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。
 - **配套功能包**：建议在 App「设置 → 功能包管理」在线拉取已公开发布的功能包 `watermark-v1.4.0` 与 `wl-builder-v1.2.10`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `b033bfb497ea68c412f455bdc4c69edb30262105ba5529f181c8ae79390589ea  NikonFlow-v5.3.93-release.apk`
-- **测试说明**：已完成离线构建、单元测试（`323 suites / 1,801 passed / 0 failed / 0 errors / 2 skipped`）、`lintVitalRelease`、官方单签名 `v2/v3` 与 `11/11` R8 JNI 防删核验；**本版本尚未连接 Android 真机实测**（HyperOS 深浅色、字体缩放、挖孔横屏、语音/姿态识别精度、帧率与功耗待真机验证）。
+  - `d358ead44b3a93277ca1dcee8e54c0de078be99a739d5c9bde113463df6becac  NikonFlow-v5.3.94-release.apk`
+- **测试说明**：已完成离线构建、相关专项单元测试（`T100` `13/13`、`T105` `7/7`、`T139` `3/3`，`0 failed / 0 errors`）、`lintVitalRelease`、R8 混淆与官方正式签名校验；**本版本尚未连接 Android 真机实测**。
+- **配套补丁说明**：删除相机 `LVP_nnnn.JPG` 需同步将 Z30 `WL.PATCH` 升级至支持 `0x9FA9`（`flags = 7` / `NFLOWLVPDEL1`）的新版本（详见 [nikon-flow-z30-lvp-bridge `v2026.12.28`](https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.28)）；连接旧版只读 `WL.PATCH` 时自动保持只读提示，不会误删。
 
-## `v5.3.93` 主要更新
+## `v5.3.94` 主要更新
 
-- **辅助构图界面降噪与稳定性收口**：
-  - 顶部快捷栏恢复宽敞的 **4 按钮布局**（`＋ 本地照片` / `小红书 / 在线` / `管理` / `关叠加`）；「实时指导与推荐」收口至右上角 `⋮ 更多` 菜单。
-  - 修复 `>1400px` 降采样参考图骨骼缓存尺寸失配；`catalog.json` 异常时独立兜底不隐藏用户 `pose_imports/`；修正缺包空态弹窗条件与透明度刻度排版；清理隐藏死分支并加固弹窗销毁防 `WindowLeaked`。
-  - 将 `PoseCoach` 推理拆至独立单线程后台执行器，停止时清理静态状态并加固语音枚举判空。
-- **功能包管理与设置页体验优化**：
-  - 保留未来功能包 ID 自动发现能力，同时在展示层对当前版本不支持的新包标注「需升级 App」并在下载前 fail-fast 拦截，避免浪费流量。
-  - 功能包体积统计移至后台线程并按目录时间戳缓存，减少 `onResume()` 卡顿；替换旧版 `ProgressDialog`；修复布局回调重入与 `WL 构建器` 说明文案。
-- **主题、挖孔屏、更新弹窗与健壮性**：
-  - 辅助构图、在线姿势与设置页统一接入暗/浅色主题色与系统栏图标极性；修复横屏监看挖孔屏左右安全留白。
-  - 更新弹窗 SHA-256 改为紧凑显示（`前 10…后 8` + 点击复制完整校验值）并加固生命周期销毁清理；主页顶栏按钮扩大至 `48dp` 并补齐无障碍描述；`MotionEditExporter` 增强视频时长异常提示。
-- **本地即刻 LUT 与远端 SDK 渲染链路一致性**：
-  - 修复 `FlexibleColorEngine.applyToBitmap()` 3 参重载、`NativeRawDecoder.decodeAndApplyFlexible()` 与 `LivePhotoRecipeStore` 绕过 `SdkLutRuntime` 的问题，并明确预览文案区分「本地即刻预览」与「发送电脑传原 `.NP3` 走官方 SDK」。
+- **支持从 App 内删除相机端实况 `LVP_nnnn.JPG`（需配套新版 `WL.PATCH` `0x9FA9`）**：
+  - 自动探测 `0x9FA0` `flags & 4`，新版补丁走 `0x9FA9 DeleteLvp` 白名单删除并同步清理 `lvpEntries`、单发缓存、慢速冷却、tombstone 与缩略图/预览缓存；遇 `0x2009`（卡上已不存在）自动清理幽灵条目。
+  - 完整覆盖手动删除（预览页 / 批量选删）、自动备份后删除（单文件 `0x9FA2` 复核大小后执行 `0x9FA9`）与手动备份后弹窗删除。
+  - 5 个删除确认入口（相机预览 / 相机批量 / 本地预览 / 本地批量 / 备份后删除弹窗）均新增**「同时删除配对实况」（默认不勾选，防误删）**选项。
+  - 旧版只读 `WL.PATCH` 自动保留「实况 LVP 文件为只读通道，请用机身或读卡器删除」安全提示。
 
 ## 历史版本
+
+- `v5.3.93`（`versionCode = 690`）：辅助构图快捷栏降噪与稳定性收口、功能包管理优化、暗/浅色主题与挖孔屏边距修复、本地即刻 LUT 链路一致性修复。
 
 - `v5.3.92`（`versionCode = 689`）：辅助构图缓存/目录与姿态指导相关修复。
 - `v5.3.91`（`versionCode = 688`）：适配 `watermark-v1.4.0`（24 节气 + 20 节日模板推荐）。
