@@ -13,24 +13,28 @@
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。
 
-## 最新版本：`v5.3.95`（`versionCode = 692`）
+## 最新版本：`v5.3.96`（`versionCode = 693`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.95-release.apk`（`32.15 MB` / `33,707,648 B`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.96-release.apk`（`32.15 MB` / `33,716,207 B`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。
 - **配套功能包**：建议在 App「设置 → 功能包管理」或「从仓库拉取构建器（最新版）」在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `9e9ef6fbfac75173c8fe666f8c1430f471e721685483bdd5d847421c73c4c356  NikonFlow-v5.3.95-release.apk`
-- **测试说明**：已完成离线构建、专项单元测试（`T100` `13/13`、`T105` `7/7`、`T123` `3/3`、`T125` `4/4`、`T139` `4/4`，`0 failed / 0 errors`）、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner verify` 校验；**本版本尚未连接 Android 真机实测**。
-- **配套补丁说明**：删除相机 `LVP_nnnn.JPG` 需同步将 Z30 `WL.PATCH` 升级至支持 `0x9FA9`（`flags = 7` / `NFLOWLVPDEL1`）的新版本（手机端拉取 `wl-builder-v1.2.11` 重新构建或导入外部补丁自动升级，电脑端见 [nikon-flow-z30-lvp-bridge `v2026.12.28`](https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.28)）。
+  - `3cf24d36dc20dadd75bc9efdc3060db342021e25b2bb6c831f1c3e49d0214e60  NikonFlow-v5.3.96-release.apk`
+- **测试说明**：已完成离线构建、专项单元测试（`T100` `13/13`、`T105` `7/7`、`T107` `3/3`、`T123` `3/3`、`T125` `4/4`、`T139` `4/4`、`T140` `3/3`，合计 **`37/37` 全过**）、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner verify` 校验（exit `0`）；**本版本尚未连接 Android 真机实测**。
+- **配套补丁说明**：无需改动相机 `WL.PATCH` 或 `wl-builder-v1.2.11`（沿用支持 `0x9FA9 DeleteLvp` 的版本即可）。
 
-## `v5.3.95` 主要更新
+## `v5.3.96` 主要更新
 
-- **补齐外部 `WL.PATCH` 自动升级检测 `NFLOWLVPDEL1`**：
-  - `WonderLanternAssetProtocol.PatchInfo` 新增 `lvpDelete` 字段，`validateWlPatch()` 增加 `NFLOWLVPDEL1` 检测并将跨 64 KB 读块重叠窗口扩至 `16` 字节。
-  - 「导入外部 `WL.PATCH`」入口改为检测 `!info.lvp() || !info.assets() || !info.lvpDelete()`：即使导入的是**旧版已注入过 `NFLOWLVP1 + NFLOWASSET1` 的 `WL.PATCH`**，也会自动升级补齐 `0x9FA9 DeleteLvp`。
-  - 相机补丁导入确认框新增 `NFLOWLVPDEL1` 状态与缺失提示；两处构建器文案同步更新为 `0x9FA0..0x9FA9`。
+- **相机资源写入进度全面升级（分块 `1/11` + 文件 `1/16` + 字节与速率）**：
+  - `PtpIpClient` 新增 `UploadProgressListener` 上报实时 `chunkIndex / chunkCount`（回退块大小时自动重算分块数）。
+  - 写入对话框标题显示 `正在写入相机（1/16）`，右侧替换原 `0/100` 为 **`1/11`** 等分块比例，正文显示 `第 3/16 个 · 分块 3/11（4.5/16.5 MB · 1.20 MB/s）`，提交阶段提示「校验提交中…」。
+- **本地多选严格按格式筛选（非目标格式完全隐藏）**：
+  - 新增 `StrictExtensionFilePicker`：授权一次文件夹后，多选界面严格只显示目标扩展名文件（支持进子目录、`含子目录`、`选前 16`、`清空`、`换目录`），并保留「系统多选」兜底且做二次严格后缀过滤。
+  - 已接入全部 3 处入口：「设置 → 导入照片 LUT / 云创色彩 NP3 → 直接导入现成文件」（严格 **`.yf4`**）、「照片 LUT 构建 → 自定义 .cube」（严格 **`.cube`**）、「云创色彩 NP3 → 本地 .NP3」（严格 **`.np3`**）。
 
 ## 历史版本
+
+- `v5.3.95`（`versionCode = 692`）：补齐外部 `WL.PATCH` 自动升级检测 `NFLOWLVPDEL1` 与确认框提示，文案更新为 `0x9FA0..0x9FA9`。
 
 - `v5.3.94`（`versionCode = 691`）：新增通过 Z30 `WL.PATCH` `0x9FA9 DeleteLvp` 删除相机实况 `LVP_nnnn.JPG`（手动/自动/备份后弹窗及 5 个入口可选连带删除配对实况）。
 
