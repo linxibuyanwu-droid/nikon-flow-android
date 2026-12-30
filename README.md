@@ -13,25 +13,24 @@
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。
 
-## 最新版本：`v5.5.3`（`versionCode = 701`）
+## 最新版本：`v5.5.4`（`versionCode = 702`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.5.3-release.apk`（`32.22 MB` / `33,790,393 B`），或在 App「设置 → 使用说明与系统 → 检查更新」通过两阶段智能测速选线直接下载并校验安装。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.5.4-release.apk`（`32.23 MB` / `33,792,190 B`），或在 App「设置 → 使用说明与系统 → 检查更新」通过两阶段智能测速选线直接下载并校验安装。
 - **配套功能包**：建议在 App「设置 → 功能包管理」或「从仓库拉取构建器（最新版）」在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `715c5a474608988728a114c206ebf9ab7a49ea9c2e2314def39caceac32afd6f  NikonFlow-v5.5.3-release.apk`
-- **测试说明**：已完成离线构建、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner verify --print-certs` 校验（exit `0`），权限数保持 **`23`** 项不变；19 套相关单测 **`88 / 88` 全过**；**本版本尚未连接 Android 真机实测**。
+  - `1177c8a6f9db1ed60a7f86bbf42cb281709919ec6714d35c2cec725a28053066  NikonFlow-v5.5.4-release.apk`
+- **测试说明**：已完成离线构建、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner verify --print-certs` 校验（exit `0`），权限数保持 **`23`** 项不变；18 套相关单测 **`82 / 82` 全过**；**本版本尚未连接 Android 真机实测**。
 
-### v5.5.3 主要更新
+### v5.5.4 主要更新
 
-- **修复「完全」模式内容全空**：修正 `GridLayout.UNDEFINED`（`Integer.MIN_VALUE`）边距溢出导致全部按钮被排布到屏外的问题，恢复严格等宽等高。
-- **简洁模式滚轮去抖动与去红框**：外框保持完全静止且取消红框闪烁，仅转动内部滚轮与刻度条，保留按住逐级加速。
-- **沉浸预览左侧功能列垂直居中**：按功能区实际高度在顶栏与左下旋转按钮之间自动垂直居中。
-- **「功能包与协作」3 块默认折叠与间距统一**：「手机局域网互联」「Windows 灵活色彩协作」「功能包管理」默认全部折叠；功能包管理内按钮与卡片统一 `8dp` 间隔。
-- **功能包更新自动清旧缓存**：安装/替换/移除后自动清理旧版 `store-<id>-*` 下载包、`.part` 断点文件与残留临时目录。
+- **简洁模式滚轮干脆切档**：新增连续拖动拨轮（`ScrubTracker`）+ 乐观即时显示与最新值合并下发队列（`CoalescingStepQueue`），快速大幅滑动即刻连切多档并自动跳过中间写入帧，彻底消除 `100/100/100` 滞后闪烁与回包等待；失败时安全回滚至相机最后确认值。
+- **彻底删除红框闪烁代码**：完全移除 `MonitorSimplePanel` 中的 `flashTile(...)` 与 `flashActive`，外框与边框全程绝对静止。
+- **「完全」模式网格进一步加固**：保留 `v5.5.3` 的 `safeMargin()` 修复，并增加 `resolveSlot()` 兜底、位移归零及切换模式时显式 `requestLayout()` / `invalidate()`。
 
 ## 历史版本
 
+- **`v5.5.3`**（`versionCode = 701`）：修复「完全」模式 `GridLayout.UNDEFINED` 边距溢出消失、简洁模式去抖动与去红框调用、沉浸左侧功能列居中、功能包与协作 3 块默认折叠与间距统一、功能包更新自动清旧缓存；SHA-256 `715c5a47…32afd6f`。
 - **`v5.5.2`**（`versionCode = 700`）：STA 即时取景对齐 Z传 `0xD1AC=2 / 0xD1BC=0` 默认值、沉浸模式 4 项修正、下载按钮 `56dp`、视频按钮单行对齐、圆角方形多选浮标、宽滚轮加速；SHA-256 `ea01c055…11a6765`。
 - **`v5.5.1`**（`versionCode = 699`）：批量删卡提速与断联一致性修复、多选双向拖动取消、横屏沉浸式预览重构；SHA-256 `787b6415…f3c7778`。
 - **`v5.3.101`**（`versionCode = 698`）：新增横屏沉浸式预览（记忆倍率跨张保持）、LVP 自动删除多重防护等；SHA-256 `ea108444…bb71e286`。
