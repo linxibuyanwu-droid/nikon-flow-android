@@ -13,17 +13,17 @@
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。
 
-## 最新版本：`v5.3.99`（`versionCode = 696`）
+## 最新版本：`v5.3.100`（`versionCode = 697`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.99-release.apk`（`32.19 MB` / `33,758,773 B`），或在 App「设置 → 使用说明与系统 → 检查更新」通过两阶段智能测速选线直接下载并校验安装。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.100-release.apk`（`32.19 MB` / `33,758,773 B`），或在 App「设置 → 使用说明与系统 → 检查更新」通过两阶段智能测速选线直接下载并校验安装。
 - **配套功能包**：建议在 App「设置 → 功能包管理」或「从仓库拉取构建器（最新版）」在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `6ae5051f8cd8b660172aa27abdf09a263b8e1adc8265a16aa54f9aa11f889740  NikonFlow-v5.3.99-release.apk`
+  - `baabd0d8507f123090464c136fc4a601a983d30462242a8de6e2a33961adf907  NikonFlow-v5.3.100-release.apk`
 - **测试说明**：已完成离线构建、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner verify --print-certs` 校验（exit `0`），权限数保持 **`23`** 项不变；离线回归测试全过（末轮增量回归 `T144` `5/5`、`T016` `3/3`、`T052` `8/8`、`T090` `5/5`、`T137` `2/2` 共 `23/23` 全过）；**本版本尚未连接 Android 真机实测**。
 - **配套补丁说明**：无需改动相机 `WL.PATCH` 或 `wl-builder-v1.2.11`（沿用支持 `0x9FA9 DeleteLvp` 的版本即可）。
 
-## `v5.3.99` 主要更新
+## `v5.3.100` 主要更新
 
 - **取景参考图按钮对调、方形化与新手势**：移除右上角 `× 取消参考图`；左下角放 `↻` 旋转按钮，右下角放 `46×46dp` 圆角方框 `长按 / 原图`（长按 `260ms` 看原图、上下拖调透明度 `1%–100%` + 每 `5%` 震动、左滑 `≥44dp` 取消姿势引导）。
 - **`[ 简洁 | 完全 ]` 多皮肤配色优化**：保护分段开关与简洁 6 格面板免受纯白底/红字压粉底污染，保证 **WCAG AA ≥ 4.5:1** 可读对比度，加粗 `＋` 与 `编辑`。
