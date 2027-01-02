@@ -13,25 +13,23 @@
 - **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。
 - **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。
 
-## 最新版本：`v5.5.6`（`versionCode = 704`）
+## 最新版本：`v5.5.7`（`versionCode = 705`）
 
-- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.5.6-release.apk`（`32.24 MB` / `33,804,718 B`），或在 App「设置 → 使用说明与系统 → 检查更新」通过两阶段智能测速选线直接下载并校验安装。
-- **配套功能包**：建议在 App「设置 → 功能包管理」或「从仓库拉取构建器（最新版）」在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。
+- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.5.7-release.apk`（`32.24 MB` / `33,807,999 B`），或在 App「设置 → 使用说明与系统 → 检查更新」直接下载校验安装。
+- **配套功能包**：建议在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。
 - **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。
 - **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)
-  - `4ed281dc0bde8069ab2b7db854cf8bbbed2358746e655927089ab0c6cfe21e9f  NikonFlow-v5.5.6-release.apk`
-- **测试说明**：已完成离线构建、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner` 校验（`v2/v3` 单签名），权限数保持 **`23`** 项不变；11 套定向单测 **`57 / 57` 全过**；**本版本尚未连接 Android 真机实测**。
+  - `ab6e5bd7297b597d028fe9d27217901c9118a9e9bcf610db277bee0f26ad91a7  NikonFlow-v5.5.7-release.apk`
+- **测试说明**：`29 suites / 135 tests` 全过，`lintVitalRelease`、R8、`apksigner` `v2/v3` 官方单签名通过，权限数保持 **`23`** 项不变；**待 Android 真机实测**。
 
-### v5.5.6 主要更新
+### v5.5.7 主要更新
 
-- **即时取景多模式构图参考线（`R-07`）**：新增三分法 / 黄金比例 / 7 阶黄金螺旋（4 方向旋转）/ 巴洛克对角线与冷白/暖金配色，双入口切换且向下兼容旧键。
-- **在线功能包多选批量更新与列表驻留刷新（`R-01`）**：支持勾选批量顺序更新、单包更新不关闭弹窗并就地刷新版本状态、优化 `本地 v3.0.2-ai` 右侧间距。
-- **设置页排序与构建器优先级（`R-02` / `R-03`）**：固定为 `功能包管理 → 手机局域网互联 → Windows 灵活色彩协作`；4 项资源导入弹窗将「打开本地构建器」置顶为推荐主操作。
-- **取景角标统一与平板白平衡卡片放大重构（`R-04` / `R-05`）**：「长按原图」统一 `40dp×40dp`；平板 WB 卡片纵向排布并放大至 `152dp×152dp` 带 `G/M/B/A` 标注与上方实时大字号数值；优化平板窄栏截断。
-- **全链路步进震动升级（`R-06`）**：Android 13+ 切换 `VibrationAttributes.USAGE_TOUCH`，补齐跨多档/滑条/坐标格 `dialSteps` 震动与防同帧堆叠。
+- **在线功能包生命周期加固**：进程级统一托管支持旋屏接管不误取消；`onPause()`/`onDestroy()` 幂等释放所有权；`Throwable` 兜底终态回执防死锁；修订号防旧回调覆盖勾选；保留单包测速/换线重试并防负字节累计。
+- **继承 `v5.5.6` 全部更新**：五模式构图参考线、在线包多选驻留、设置页排序与构建器置顶、`40dp` 角标、平板 `152dp` WB 卡片、API 33+ `USAGE_TOUCH` 震动。
 
 ## 历史版本
 
+- **`v5.5.6`**（`versionCode = 704`）：五模式构图参考线、在线包多选驻留、构建器置顶、`40dp` 角标、平板 `152dp` WB 卡片、`USAGE_TOUCH` 震动；SHA-256 `4ed281dc…21e9f`。
 - **`v5.5.5`**（`versionCode = 703`）：底部导航栏外框圆角统一为 `10dp`；SHA-256 `9f05c78e…a354bf`。
 - **`v5.5.4`**（`versionCode = 702`）：简洁模式 `ScrubTracker` 连续拖动拨轮 + `CoalescingStepQueue` 乐观合并下发、彻底删除 `flashTile` 红框闪烁代码、`StableMonitorGrid` 加固；SHA-256 `1177c8a6…053066`。
 - **`v5.5.3`**（`versionCode = 701`）：修复「完全」模式 `GridLayout.UNDEFINED` 边距溢出消失、简洁模式去抖动与去红框调用、沉浸左侧功能列居中、功能包与协作 3 块默认折叠与间距统一、功能包更新自动清旧缓存；SHA-256 `715c5a47…32afd6f`。
